@@ -21,7 +21,6 @@ button:active,.btn:active{opacity:.55}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 
-/* Kirish — iOS uslubi */
 #auth{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 .authWrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0 40px}
 .authHead{text-align:center;padding:0 24px 28px}
@@ -43,7 +42,6 @@ button:active,.btn:active{opacity:.55}
 .authGroup .row.plain::after{display:none}
 .authFoot{text-align:center;color:var(--muted);font-size:13px;padding:0 24px}
 
-/* Forma */
 .sheet{padding:8px 0 40px}
 .sheet h2{margin:0 0 14px 4px;font-size:22px;font-weight:700;letter-spacing:-.4px}
 label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.4px}
@@ -58,7 +56,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .btn.line{background:var(--card);color:var(--red);font-weight:400}
 .link{background:none;border:0;color:var(--blue);font-weight:500;font-size:17px;padding:8px 0}
 
-/* Ilova */
 .top{padding:16px 0 4px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top h1{margin:0;font-size:34px;font-weight:700;letter-spacing:.37px;line-height:1.1}
@@ -245,11 +242,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       </div>
       <div class="chips" id="chips" role="group" aria-label="Kasb"></div>
       <button type="button" class="proj" id="calcBtn" style="margin-top:8px"><span>Narx hisoblagich</span><em>Smeta va materiallar</em></button>
+      <button type="button" class="proj" id="shopsBtn" style="margin-top:8px"><span>Do'konlar</span><em>Materiallar va narxlar</em></button>
       <div class="note" id="note" hidden>Siz usta sifatida roʻyxatdan oʻtgansiz. Profilingiz mijozlarga koʻrinadi.</div>
     </div>
     <div id="vMe" hidden></div>
     <div id="vChat" hidden></div>
     <div id="vPro" hidden></div>
+    <div id="vShops" hidden></div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
   </main>
@@ -301,7 +300,6 @@ function allMasters(){
   });
 }
 
-/* Kirish */
 function showAuth(){
   $("app").hidden=true;$("auth").hidden=false;
   $("stepRole").hidden=false;$("stepForm").hidden=true;
@@ -338,7 +336,6 @@ function submitForm(){
   showApp();
 }
 
-/* Ilova */
 function showApp(){
   me=currentUser();
   if(!me){showAuth();return;}
@@ -357,7 +354,7 @@ function renderTopSets(){
   updateSets();
 }
 function setTab(t){
-  state.viewing=null;$("vPro").hidden=true;
+  state.viewing=null;$("vPro").hidden=true;$("vShops").hidden=true;
   state.tab=t;
   var first=me.name.split(" ")[0];
   $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":"Profilim";
@@ -426,7 +423,6 @@ function render(){
   }).join("");
 }
 
-/* Xabarlar */
 var CK="um_chats";
 function getChats(){return read(CK,[]);}
 function findPerson(key){
@@ -473,7 +469,7 @@ function renderChat(){
   });
   var keys=Object.keys(last).sort(function(a,b){return last[b].t-last[a].t;});
   if(!keys.length){
-    box.innerHTML='<div class="empty"><b>Xabarlar yoʻq</b>Ustalar sahifasida usta kartasidagi “Xabar” tugmasini bosib yozishni boshlang.</div>';
+    box.innerHTML='<div class="empty"><b>Xabarlar yoʻq</b>Ustalar sahifasida usta kartasidagi "Xabar" tugmasini bosib yozishni boshlang.</div>';
     return;
   }
   box.innerHTML='<div>'+keys.map(function(k){
@@ -485,7 +481,6 @@ function renderChat(){
   });
 }
 
-/* Loyihalar */
 var PK="um_proj";
 var EMO={"Elektrik":"⚡","Santexnik":"🚰","Quruvchi":"🧱","Duradgor":"🪚","Plitka ustasi":"🧩","Pardozchi":"🎨","Konditsioner ustasi":"❄️","Maishiy texnika":"🔧"};
 var SEEDP={
@@ -504,7 +499,6 @@ function projRow(key){
   var n=projsOf(key).length;
   return '<button type="button" class="proj" data-pro="'+esc(key)+'"><span>Loyihalar</span><em>'+(n?n+" ta":"Yoʻq")+'</em></button>';
 }
-/* Rasm va video: IndexedDB */
 var dbp=null, urls={};
 function db(){
   if(!dbp)dbp=new Promise(function(res,rej){
@@ -647,7 +641,7 @@ function refreshPro(){if(state.viewing)renderPro(state.viewing);else if(state.ta
 function openPro(key){
   var p=findPerson(key);if(!p)return;
   state.viewing=key;if(!me||key!==norm(me.phone))bump(key,"v");
-  ["vHome","vMe","vChat","list","count"].forEach(function(id){$(id).hidden=true;});
+  ["vHome","vMe","vChat","list","count","vShops"].forEach(function(id){$(id).hidden=true;});
   $("title").textContent=p.name;
   $("hello").textContent=(p.job||"Mijoz")+(p.region?" · "+p.region:"");
   $("vPro").hidden=false;renderPro(key);window.scrollTo(0,0);
@@ -673,7 +667,6 @@ function renderPro(key){
   var ph=$("phire");if(ph)ph.onclick=function(){hire(key);};
 }
 
-/* Yangi funksiyalar */
 var OK="um_ord", STK="um_st", ST=["Yangi","Qabul qilindi","Jarayonda","Bajarildi"], CMP=[];
 var CALC={
  "Plitka yotqizish":{u:"m²",lo:40000,hi:70000,mat:[["Plitka",1.1,"m²"],["Plitka yelimi",5,"kg"],["Fuga",0.4,"kg"],["Plitka krestlari",4,"dona"]]},
@@ -713,20 +706,146 @@ function showCmp(){
   $("dx").onclick=function(){d.close();};
   d.showModal();
 }
+
+/* Do'konlar */
+var SHOPS = [
+  {id:"sh1", name:"Qurilish Mollari Markazi", region:"Toshkent",
+   address:"Chilonzor tumani, Bunyodkor shoh ko'chasi 12",
+   phone:"+998712001122", hours:"09:00–19:00",
+   items:{"Plitka":"80 000 so'm/m² dan","Plitka yelimi":"25 000 so'm/qop (25 kg)","Fuga":"18 000 so'm (2 kg)","Plitka krestlari":"5 000 so'm (100 dona)","Bo'yoq":"45 000 so'm (5 l)","Gruntovka":"30 000 so'm (5 l)","Shpaklyovka":"22 000 so'm (25 kg)","Maskalovchi lenta":"8 000 so'm"}},
+  {id:"sh2", name:"Elektro Uskunalar", region:"Toshkent",
+   address:"Yunusobod tumani, Amir Temur ko'chasi 45",
+   phone:"+998712003344", hours:"08:30–18:30",
+   items:{"Rozetka yoki vyklyuchatel":"15 000 so'm dan","Sim 2,5 mm²":"9 000 so'm/m","Gofra":"3 000 so'm/m","Podrozetnik":"4 000 so'm","Kabel":"8 000 so'm/m"}},
+  {id:"sh3", name:"Santexnika Dunyosi", region:"Samarqand",
+   address:"Registon ko'chasi 8", phone:"+998662004455", hours:"09:00–18:00",
+   items:{"Polipropilen quvur":"12 000 so'm/m","Fitinglar":"6 000 so'm dan","Mahkamlagich":"2 000 so'm","Drenaj shlangi":"5 000 so'm/m"}},
+  {id:"sh4", name:"Konditsioner Servis", region:"Toshkent",
+   address:"Mirobod tumani, Afrosiyob ko'chasi 5",
+   phone:"+998712005566", hours:"09:00–20:00",
+   items:{"Mis quvur":"35 000 so'm/m","Kronshteyn":"150 000 so'm/to'plam","Drenaj shlangi":"5 000 so'm/m","Kabel":"8 000 so'm/m"}},
+  {id:"sh5", name:"Buxoro Qurilish Bazasi", region:"Buxoro",
+   address:"Mustaqillik ko'chasi 120", phone:"+998652006677", hours:"08:00–19:00",
+   items:{"Plitka":"70 000 so'm/m² dan","Plitka yelimi":"22 000 so'm/qop","Bo'yoq":"40 000 so'm (5 l)","Shpaklyovka":"20 000 so'm (25 kg)","Gruntovka":"28 000 so'm (5 l)"}}
+];
+
+function shopMatches(s, q){
+  if(!q) return true;
+  q = q.toLowerCase();
+  if(s.name.toLowerCase().indexOf(q) > -1) return true;
+  if(s.region.toLowerCase().indexOf(q) > -1) return true;
+  if(s.address.toLowerCase().indexOf(q) > -1) return true;
+  for(var k in s.items){ if(k.toLowerCase().indexOf(q) > -1) return true; }
+  return false;
+}
+
+function renderShopsList(){
+  var q = state.shopFilter || "";
+  var list = SHOPS.filter(function(s){ return shopMatches(s, q); });
+  var html = '<button class="link" type="button" id="sback">‹ Orqaga</button>' +
+    '<div class="finder"><input id="sq" type="search" placeholder="Do\'kon yoki material nomi" value="'+esc(q)+'" aria-label="Qidiruv"></div>' +
+    '<div class="count">'+list.length+' ta do\'kon</div>';
+  if(!list.length){
+    html += '<div class="empty"><b>Topilmadi</b>Boshqa nom bilan qidirib ko\'ring.</div>';
+  } else {
+    html += '<div class="list">' + list.map(function(s){
+      return '<button type="button" class="inb" data-shop="'+esc(s.id)+'">' +
+        '<div class="mono" style="background:linear-gradient(#ff9f0a,#ff6b00)" aria-hidden="true">'+esc(s.name.charAt(0))+'</div>' +
+        '<div class="who"><b>'+esc(s.name)+'</b><span>'+esc(s.address)+'</span></div>' +
+        '<em>'+esc(s.hours)+'</em></button>';
+    }).join("") + '</div>';
+  }
+  return html;
+}
+
+function bindShopsList(){
+  var back = $("sback");
+  if(back) back.onclick = function(){ setTab("home"); };
+  var q = $("sq");
+  if(q) q.oninput = function(e){
+    state.shopFilter = e.target.value;
+    $("vShops").innerHTML = renderShopsList();
+    bindShopsList();
+    var nq = $("sq");
+    if(nq){ nq.focus(); try{ nq.setSelectionRange(nq.value.length, nq.value.length); }catch(err){} }
+  };
+  $("vShops").querySelectorAll("[data-shop]").forEach(function(b){
+    b.onclick = function(){ openShop(b.getAttribute("data-shop")); };
+  });
+}
+
+function showShops(filter, openId){
+  state.shopFilter = filter || "";
+  ["vHome","vMe","vChat","list","count","vPro","vShops"].forEach(function(id){$(id).hidden=true;});
+  $("vShops").hidden=false;
+  $("title").textContent = "Do'konlar";
+  $("hello").textContent = "Qurilish materiallari va narxlar";
+  $("vShops").innerHTML = renderShopsList();
+  bindShopsList();
+  if(openId) openShop(openId);
+  window.scrollTo(0,0);
+}
+
+function openShop(id){
+  var s = SHOPS.find(function(x){return x.id === id;});
+  if(!s) return;
+  var items = Object.keys(s.items).map(function(k){
+    return '<div class="row"><div style="display:flex;justify-content:space-between;gap:12px"><span>'+esc(k)+'</span><span style="color:var(--muted);text-align:right;flex:none">'+esc(s.items[k])+'</span></div></div>';
+  }).join("");
+  $("vShops").innerHTML =
+    '<button class="link" type="button" id="sback2">‹ Do\'konlar</button>' +
+    '<div class="list" style="margin-top:8px"><div class="row">' +
+      '<h3 class="name">'+esc(s.name)+'</h3>' +
+      '<p class="about" style="margin:4px 0 10px">'+esc(s.address)+'</p>' +
+      '<div class="facts" style="grid-template-columns:repeat(2,auto)">' +
+        '<div><small>Hudud</small>'+esc(s.region)+'</div>' +
+        '<div><small>Ish vaqti</small>'+esc(s.hours)+'</div>' +
+      '</div>' +
+      '<div class="acts"><a class="btn" href="tel:'+esc(s.phone)+'">Qo\'ng\'iroq</a>' +
+      '<a class="btn alt" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text='+encodeURIComponent(s.address)+'">Xarita</a></div>' +
+    '</div></div>' +
+    '<div class="sh"><h2>Mahsulotlar</h2></div>' +
+    '<div class="list">' + items + '</div>' +
+    '<p class="about" style="margin:10px 4px;font-size:13px">Narxlar taxminiy va vaqt o\'tishi bilan o\'zgarishi mumkin. Aniq narxni do\'kon bilan aniqlashtiring.</p>';
+  $("title").textContent = s.name;
+  $("hello").textContent = s.region + " · " + s.hours;
+  $("sback2").onclick = function(){ showShops(state.shopFilter); };
+  window.scrollTo(0,0);
+}
+
 function calc(){
   var d=$("dlg");
   d.innerHTML='<div class="dh"><b>Narx hisoblagich</b><button class="link" type="button" id="dx">Yopish</button></div><label for="cJob">Ish turi</label><select id="cJob">'+Object.keys(CALC).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join("")+'</select><label for="cQty" id="cLab"></label><input id="cQty" type="number" min="1" value="10" inputmode="decimal"><div id="cOut"></div>';
   function up(){
     var c=CALC[$("cJob").value], q=Math.max(0,+$("cQty").value||0);
     $("cLab").textContent="Hajmi ("+c.u+")";
+    var matNames = c.mat.map(function(m){return m[0];});
+    var shopsWith = SHOPS.filter(function(s){
+      return matNames.some(function(n){ return s.items[n] !== undefined; });
+    });
+    var shopHtml = "";
+    if(shopsWith.length){
+      shopHtml = '<div class="list" style="margin-top:10px"><div class="row"><b>Bu materiallar bor do\'konlar</b>' +
+        shopsWith.map(function(s){
+          return '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>'+esc(s.name)+'</span><button class="link" type="button" data-cshop="'+esc(s.id)+'">Ko\'rish</button></div>';
+        }).join("") + '</div></div>';
+    }
     $("cOut").innerHTML='<div class="list" style="margin-top:16px"><div class="row"><small style="color:var(--muted)">Ish haqi (taxminiy)</small><div style="font-size:22px;font-weight:700">'+sp(c.lo*q)+" – "+sp(c.hi*q)+' soʻm</div></div><div class="row"><b>Kerakli materiallar</b>'+
       c.mat.map(function(m){return '<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:4px"><span>'+m[0]+'</span><span>'+(Math.round(m[1]*q*10)/10)+" "+m[2]+'</span></div>';}).join("")+
-      '</div></div><p class="about" style="margin:10px 4px">Narxlar taxminiy, ustaga qarab farq qiladi. Aniq narxni usta bilan kelishing.</p>';
+      '</div></div>'+shopHtml+'<p class="about" style="margin:10px 4px">Narxlar taxminiy, ustaga qarab farq qiladi. Aniq narxni usta bilan kelishing.</p>';
+    $("cOut").querySelectorAll("[data-cshop]").forEach(function(b){
+      b.onclick=function(){
+        var id=b.getAttribute("data-cshop");
+        d.close();
+        showShops(null, id);
+      };
+    });
   }
   $("dx").onclick=function(){d.close();};
   $("cJob").onchange=up;$("cQty").oninput=up;up();
   d.showModal();
 }
+
 function hire(key){
   var d=$("dlg"), p=findPerson(key);
   d.innerHTML='<div class="dh"><b>'+esc(p.name)+'</b><button class="link" type="button" id="dx">Bekor qilish</button></div><label for="oTxt">Qanday ish kerak?</label><textarea id="oTxt" rows="3" maxlength="300" placeholder="Masalan: hammomga 14 m² plitka"></textarea><div class="err" id="oerr" role="alert"></div><button class="btn wide" type="button" id="osend">Buyurtma yuborish</button>';
@@ -755,7 +874,7 @@ function renderOrd(){
   box.innerHTML='<div class="sh"><h2>'+(usta?"Buyurtmalar":"Buyurtmalarim")+'</h2></div><div class="list">'+os.map(function(o){
     var p=findPerson(usta?o.c:o.m);
     var h='<div class="row"><b>'+esc(p?p.name:"Foydalanuvchi")+'</b><p class="about" style="margin:2px 0 8px">'+esc(o.txt)+'</p><div class="steps">'+ST.map(function(t,i){return '<span class="'+(i<=o.st?"on":"")+'">'+t+'</span>';}).join("")+'</div>';
-    if(usta&&o.st<3)h+='<button type="button" class="btn alt wide" data-adv="'+o.id+'">“'+ST[o.st+1]+'” deb belgilash</button>';
+    if(usta&&o.st<3)h+='<button type="button" class="btn alt wide" data-adv="'+o.id+'">"'+ST[o.st+1]+'" deb belgilash</button>';
     if(!usta&&o.st===3)h+=o.rv?'<p class="about" style="margin:0">'+stars(o.rv.n)+' '+esc(o.rv.txt)+'</p>'
       :'<div class="rv" data-rv="'+o.id+'" data-val="0"><div class="stars">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'" aria-label="'+n+' yulduz">☆</button>';}).join("")+'</div><input placeholder="Sharh (ixtiyoriy)" maxlength="200" aria-label="Sharh"><button type="button" class="btn wide" data-send>Sharh yuborish</button></div>';
     return h+'</div>';
@@ -786,7 +905,6 @@ function revBox(key){
   }).join("")+'</div>';
 }
 
-/* Til va rejim */
 var LANG=read("um_lang","lat"), TH=read("um_th","auto");
 var SETS='<button type="button" class="iconbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Til">🌐</button>'+
          '<button type="button" class="iconbtn" id="thBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Koʻrinish">'+(TH==="dark"?"🌙":TH==="light"?"☀️":"🌓")+'</button>';
@@ -807,7 +925,6 @@ function updateSets(){
   if(tb)tb.setAttribute("aria-label","Koʻrinish: "+(TH==="auto"?"Avto":TH==="light"?"Kunduzgi":"Tungi"));
 }
 
-/* Popover menyu */
 var popEl=null;
 function closePop(){
   if(popEl){popEl.remove();popEl=null;}
@@ -848,6 +965,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();}
 function init(){
   $("dlg").addEventListener("close",function(){$("dlg").innerHTML="";});
   $("calcBtn").addEventListener("click",calc);
+  $("shopsBtn").addEventListener("click",function(){ showShops(); });
   $("cmpBar").addEventListener("click",showCmp);
   document.addEventListener("click",function(e){var a=e.target.closest("[data-call]");if(a)bump(a.getAttribute("data-call"),"c");});
   fillSelect($("region"),["Barcha hudud"].concat(REGIONS));
