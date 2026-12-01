@@ -712,24 +712,81 @@ function showCmp(){
 
 /* Do'konlar */
 var SHOPS = [
-  {id:"sh1", name:"Qurilish Mollari Markazi", region:"Toshkent",
-   address:"Chilonzor tumani, Bunyodkor shoh ko'chasi 12",
-   phone:"+998712001122", hours:"09:00–19:00",
-   items:{"Plitka":"80 000 so'm/m² dan","Plitka yelimi":"25 000 so'm/qop (25 kg)","Fuga":"18 000 so'm (2 kg)","Plitka krestlari":"5 000 so'm (100 dona)","Bo'yoq":"45 000 so'm (5 l)","Gruntovka":"30 000 so'm (5 l)","Shpaklyovka":"22 000 so'm (25 kg)","Maskalovchi lenta":"8 000 so'm"}},
-  {id:"sh2", name:"Elektro Uskunalar", region:"Toshkent",
-   address:"Yunusobod tumani, Amir Temur ko'chasi 45",
-   phone:"+998712003344", hours:"08:30–18:30",
-   items:{"Rozetka yoki vyklyuchatel":"15 000 so'm dan","Sim 2,5 mm²":"9 000 so'm/m","Gofra":"3 000 so'm/m","Podrozetnik":"4 000 so'm","Kabel":"8 000 so'm/m"}},
+  {id:"sh1", name:"Qurilish Materiallari Markazi", region:"Toshkent",
+   address:"Chilonzor tumani, Bunyodkor shoh ko'chasi 12, 3-blok",
+   phone:"+998712001122", hours:"09:00–19:00 (Dush–Shan)",
+   items:{
+     "Plitka (kafel)":"80 000 – 150 000 so'm/m²",
+     "Plitka yelimi":"25 000 so'm/qop (25 kg)",
+     "Fuga (chok to'ldiruvchi)":"18 000 so'm (2 kg)",
+     "Plitka krestlari":"5 000 so'm (100 dona)",
+     "Bo'yoq (suvoq)":"45 000 so'm (5 l)",
+     "Gruntovka":"30 000 so'm (5 l)",
+     "Shpaklyovka":"22 000 so'm (25 kg)",
+     "Maskalovchi lenta":"8 000 so'm (50 m)",
+     "Gipsokarton":"55 000 so'm (1 list 1.2×2.5 m)",
+     "Metall profil (CD)":"18 000 so'm (3 m)"
+   }},
+  {id:"sh2", name:"Elektro Uskunalar Do'koni", region:"Toshkent",
+   address:"Yunusobod tumani, Amir Temur ko'chasi 45A",
+   phone:"+998712003344", hours:"08:30–18:30 (har kuni)",
+   items:{
+     "Rozetka (Schneider)":"25 000 so'm dan",
+     "Vyklyuchatel (bir tugmali)":"18 000 so'm dan",
+     "Sim 2,5 mm² (mis)":"9 000 so'm/m",
+     "Sim 1,5 mm² (mis)":"6 500 so'm/m",
+     "Gofra (16 mm)":"3 000 so'm/m",
+     "Podrozetnik (beton)":"4 000 so'm",
+     "Avtomat (16A)":"35 000 so'm",
+     "LED lampochka (9W)":"12 000 so'm",
+     "Kabel VVG 3×2.5":"15 000 so'm/m",
+     "Rozetka ramkasi":"8 000 so'm"
+   }},
   {id:"sh3", name:"Santexnika Dunyosi", region:"Samarqand",
-   address:"Registon ko'chasi 8", phone:"+998662004455", hours:"09:00–18:00",
-   items:{"Polipropilen quvur":"12 000 so'm/m","Fitinglar":"6 000 so'm dan","Mahkamlagich":"2 000 so'm","Drenaj shlangi":"5 000 so'm/m"}},
-  {id:"sh4", name:"Konditsioner Servis", region:"Toshkent",
-   address:"Mirobod tumani, Afrosiyob ko'chasi 5",
-   phone:"+998712005566", hours:"09:00–20:00",
-   items:{"Mis quvur":"35 000 so'm/m","Kronshteyn":"150 000 so'm/to'plam","Drenaj shlangi":"5 000 so'm/m","Kabel":"8 000 so'm/m"}},
+   address:"Registon ko'chasi 8, 1-qavat",
+   phone:"+998662004455", hours:"09:00–18:00 (Dush–Shan)",
+   items:{
+     "Polipropilen quvur (20 mm)":"12 000 so'm/m",
+     "Polipropilen quvur (25 mm)":"16 000 so'm/m",
+     "Fitinglar (burchak, troyka)":"6 000 – 12 000 so'm",
+     "Mahkamlagich (klipsa)":"2 000 so'm",
+     "Drenaj shlangi":"5 000 so'm/m",
+     "Unitaz (ekonom)":"450 000 so'm dan",
+     "Rakovina":"380 000 so'm dan",
+     "Smesitel (hammom)":"180 000 so'm dan",
+     "Kran (sharli)":"65 000 so'm",
+     "Unitaz bakchasi ichki qismi":"120 000 so'm"
+   }},
+  {id:"sh4", name:"Konditsioner va Klimat Servis", region:"Toshkent",
+   address:"Mirobod tumani, Afrosiyob ko'chasi 5, 2-qavat",
+   phone:"+998712005566", hours:"09:00–20:00 (har kuni)",
+   items:{
+     "Mis quvur (1/4\")":"35 000 so'm/m",
+     "Mis quvur (3/8\")":"42 000 so'm/m",
+     "Kronshteyn (tashqi blok)":"150 000 so'm/to'plam",
+     "Drenaj shlangi":"5 000 so'm/m",
+     "Kabel (4×1.5)":"12 000 so'm/m",
+     "Konditsioner (7 000 BTU)":"3 200 000 so'm dan",
+     "Konditsioner (12 000 BTU)":"4 100 000 so'm dan",
+     "Inverter konditsioner":"5 800 000 so'm dan",
+     "Freon R410A (1 kg)":"180 000 so'm",
+     "Antivibratsion podkladka":"15 000 so'm/to'plam"
+   }},
   {id:"sh5", name:"Buxoro Qurilish Bazasi", region:"Buxoro",
-   address:"Mustaqillik ko'chasi 120", phone:"+998652006677", hours:"08:00–19:00",
-   items:{"Plitka":"70 000 so'm/m² dan","Plitka yelimi":"22 000 so'm/qop","Bo'yoq":"40 000 so'm (5 l)","Shpaklyovka":"20 000 so'm (25 kg)","Gruntovka":"28 000 so'm (5 l)"}}
+   address:"Mustaqillik ko'chasi 120, savdo markazi yonida",
+   phone:"+998652006677", hours:"08:00–19:00 (har kuni)",
+   items:{
+     "Plitka (pol)":"70 000 – 120 000 so'm/m²",
+     "Plitka yelimi":"22 000 so'm/qop (25 kg)",
+     "Bo'yoq (ichki ish)":"40 000 so'm (5 l)",
+     "Shpaklyovka (tayyor)":"20 000 so'm (25 kg)",
+     "Gruntovka (chuqur)":"28 000 so'm (5 l)",
+     "Tsement (M400)":"55 000 so'm/qop (50 kg)",
+     "Qum (yuvilgan)":"350 000 so'm/m³",
+     "G'isht (qizil)":"1 200 so'm/dona",
+     "Penoblok":"18 000 so'm/dona",
+     "Ruberoid":"45 000 so'm/rulon"
+   }}
 ];
 
 function shopMatches(s, q){
