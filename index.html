@@ -105,9 +105,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .prof dt{color:var(--ink)}
 .prof dd{margin:0;color:var(--muted);text-align:right}
 main.pad{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
-nav.tabs button{flex:1;max-width:150px;background:none;border:0;padding:4px 2px;font-weight:500;font-size:10px;letter-spacing:.1px;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav.tabs button{flex:1;max-width:120px;background:none;border:0;padding:4px 1px;font-weight:500;font-size:10px;letter-spacing:.1px;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:var(--blue)}
 nav.tabs button[aria-current=page] svg{fill:currentColor;fill-opacity:.22}
 .chead{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
@@ -242,7 +242,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       </div>
       <div class="chips" id="chips" role="group" aria-label="Kasb"></div>
       <button type="button" class="proj" id="calcBtn" style="margin-top:8px"><span>Narx hisoblagich</span><em>Smeta va materiallar</em></button>
-      <button type="button" class="proj" id="shopsBtn" style="margin-top:8px"><span>Do'konlar</span><em>Materiallar va narxlar</em></button>
       <div class="note" id="note" hidden>Siz usta sifatida roʻyxatdan oʻtgansiz. Profilingiz mijozlarga koʻrinadi.</div>
     </div>
     <div id="vMe" hidden></div>
@@ -255,6 +254,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <button type="button" class="btn" id="cmpBar" hidden></button>
   <nav class="tabs" aria-label="Boʻlimlar">
     <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Ustalar</button>
+    <button type="button" data-tab="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9l2-5h12l2 5"/><path d="M9 20v-6h6v6"/></svg>Do'konlar</button>
     <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>Xabarlar</button>
     <button type="button" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg>Saqlanganlar</button>
     <button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Profil</button>
@@ -357,18 +357,21 @@ function setTab(t){
   state.viewing=null;$("vPro").hidden=true;$("vShops").hidden=true;
   state.tab=t;
   var first=me.name.split(" ")[0];
-  $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":"Profilim";
-  $("hello").textContent=t==="home"?"Salom, "+first+". Kerakli ustani tanlang.":t==="saved"?"Keyinroq bogʻlanish uchun belgilaganlaringiz.":t==="chat"?"Ustalar va mijozlar bilan yozishmalar.":first+" · "+(me.role==="usta"?"usta":"mijoz");
+  $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":t==="shops"?"Do'konlar":"Profilim";
+  $("hello").textContent=t==="home"?"Salom, "+first+". Kerakli ustani tanlang.":t==="saved"?"Keyinroq bogʻlanish uchun belgilaganlaringiz.":t==="chat"?"Ustalar va mijozlar bilan yozishmalar.":t==="shops"?"Qurilish materiallari va narxlar":first+" · "+(me.role==="usta"?"usta":"mijoz");
   $("vHome").hidden=t!=="home";
   $("vMe").hidden=t!=="me";
-  var other=t==="me"||t==="chat";
+  var other=t==="me"||t==="chat"||t==="shops";
   $("vChat").hidden=t!=="chat";
   $("list").hidden=other;
   $("count").hidden=other;
   document.querySelectorAll("nav.tabs button").forEach(function(b){
     if(b.getAttribute("data-tab")===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  if(t==="me")renderMe();else if(t==="chat")renderChat();else render();
+  if(t==="me")renderMe();
+  else if(t==="chat")renderChat();
+  else if(t==="shops")showShops();
+  else render();
   window.scrollTo(0,0);
 }
 
@@ -742,8 +745,7 @@ function shopMatches(s, q){
 function renderShopsList(){
   var q = state.shopFilter || "";
   var list = SHOPS.filter(function(s){ return shopMatches(s, q); });
-  var html = '<button class="link" type="button" id="sback">‹ Orqaga</button>' +
-    '<div class="finder"><input id="sq" type="search" placeholder="Do\'kon yoki material nomi" value="'+esc(q)+'" aria-label="Qidiruv"></div>' +
+  var html = '<div class="finder"><input id="sq" type="search" placeholder="Do\'kon yoki material nomi" value="'+esc(q)+'" aria-label="Qidiruv"></div>' +
     '<div class="count">'+list.length+' ta do\'kon</div>';
   if(!list.length){
     html += '<div class="empty"><b>Topilmadi</b>Boshqa nom bilan qidirib ko\'ring.</div>';
@@ -759,8 +761,6 @@ function renderShopsList(){
 }
 
 function bindShopsList(){
-  var back = $("sback");
-  if(back) back.onclick = function(){ setTab("home"); };
   var q = $("sq");
   if(q) q.oninput = function(e){
     state.shopFilter = e.target.value;
@@ -776,10 +776,6 @@ function bindShopsList(){
 
 function showShops(filter, openId){
   state.shopFilter = filter || "";
-  ["vHome","vMe","vChat","list","count","vPro","vShops"].forEach(function(id){$(id).hidden=true;});
-  $("vShops").hidden=false;
-  $("title").textContent = "Do'konlar";
-  $("hello").textContent = "Qurilish materiallari va narxlar";
   $("vShops").innerHTML = renderShopsList();
   bindShopsList();
   if(openId) openShop(openId);
@@ -809,7 +805,11 @@ function openShop(id){
     '<p class="about" style="margin:10px 4px;font-size:13px">Narxlar taxminiy va vaqt o\'tishi bilan o\'zgarishi mumkin. Aniq narxni do\'kon bilan aniqlashtiring.</p>';
   $("title").textContent = s.name;
   $("hello").textContent = s.region + " · " + s.hours;
-  $("sback2").onclick = function(){ showShops(state.shopFilter); };
+  $("sback2").onclick = function(){
+    $("title").textContent = "Do'konlar";
+    $("hello").textContent = "Qurilish materiallari va narxlar";
+    showShops(state.shopFilter);
+  };
   window.scrollTo(0,0);
 }
 
@@ -837,7 +837,8 @@ function calc(){
       b.onclick=function(){
         var id=b.getAttribute("data-cshop");
         d.close();
-        showShops(null, id);
+        setTab("shops");
+        openShop(id);
       };
     });
   }
@@ -965,7 +966,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();}
 function init(){
   $("dlg").addEventListener("close",function(){$("dlg").innerHTML="";});
   $("calcBtn").addEventListener("click",calc);
-  $("shopsBtn").addEventListener("click",function(){ showShops(); });
   $("cmpBar").addEventListener("click",showCmp);
   document.addEventListener("click",function(e){var a=e.target.closest("[data-call]");if(a)bump(a.getAttribute("data-call"),"c");});
   fillSelect($("region"),["Barcha hudud"].concat(REGIONS));
