@@ -21,7 +21,9 @@ button:active,.btn:active{opacity:.55}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 
-#auth{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+/* Kirish — iOS uslubi */
+#authSets{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;display:flex;gap:6px;z-index:2}
+#auth{position:relative;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 .authWrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0 40px}
 .authHead{text-align:center;padding:0 24px 28px}
 .authIcon{width:96px;height:96px;margin:0 auto 18px;border-radius:26px;background:linear-gradient(160deg,#5ac8fa,#007aff 55%,#0a4fd6);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,122,255,.35),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -42,6 +44,7 @@ button:active,.btn:active{opacity:.55}
 .authGroup .row.plain::after{display:none}
 .authFoot{text-align:center;color:var(--muted);font-size:13px;padding:0 24px}
 
+/* Forma */
 .sheet{padding:8px 0 40px}
 .sheet h2{margin:0 0 14px 4px;font-size:22px;font-weight:700;letter-spacing:-.4px}
 label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.4px}
@@ -56,6 +59,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .btn.line{background:var(--card);color:var(--red);font-weight:400}
 .link{background:none;border:0;color:var(--blue);font-weight:500;font-size:17px;padding:8px 0}
 
+/* Ilova */
 .top{padding:16px 0 4px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top h1{margin:0;font-size:34px;font-weight:700;letter-spacing:.37px;line-height:1.1}
@@ -105,9 +109,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .prof dt{color:var(--ink)}
 .prof dd{margin:0;color:var(--muted);text-align:right}
 main.pad{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
-nav.tabs button{flex:1;max-width:120px;background:none;border:0;padding:4px 1px;font-weight:500;font-size:10px;letter-spacing:.1px;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav.tabs button{flex:1;max-width:150px;background:none;border:0;padding:4px 2px;font-weight:500;font-size:10px;letter-spacing:.1px;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:var(--blue)}
 nav.tabs button[aria-current=page] svg{fill:currentColor;fill-opacity:.22}
 .chead{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
@@ -181,6 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <body>
 
 <section id="auth">
+  <div id="authSets"></div>
   <div class="authWrap">
     <div class="authHead">
       <div class="authIcon"></div>
@@ -247,14 +252,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div id="vMe" hidden></div>
     <div id="vChat" hidden></div>
     <div id="vPro" hidden></div>
-    <div id="vShops" hidden></div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
   </main>
   <button type="button" class="btn" id="cmpBar" hidden></button>
   <nav class="tabs" aria-label="Boʻlimlar">
     <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Ustalar</button>
-    <button type="button" data-tab="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9l2-5h12l2 5"/><path d="M9 20v-6h6v6"/></svg>Do'konlar</button>
     <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>Xabarlar</button>
     <button type="button" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg>Saqlanganlar</button>
     <button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Profil</button>
@@ -300,9 +303,11 @@ function allMasters(){
   });
 }
 
+/* Kirish */
 function showAuth(){
   $("app").hidden=true;$("auth").hidden=false;
   $("stepRole").hidden=false;$("stepForm").hidden=true;
+  renderTopSets();
 }
 function openForm(mode){
   formMode=mode;
@@ -336,6 +341,7 @@ function submitForm(){
   showApp();
 }
 
+/* Ilova */
 function showApp(){
   me=currentUser();
   if(!me){showAuth();return;}
@@ -347,31 +353,29 @@ function showApp(){
   renderChips();setTab("home");
 }
 function renderTopSets(){
-  $("topSets").innerHTML=SETS;
-  $("thBtn").textContent=TH==="dark"?"🌙":TH==="light"?"☀️":"🌓";
+  var host=$("auth").hidden?$("topSets"):$("authSets");
+  $("topSets").innerHTML="";$("authSets").innerHTML="";
+  host.innerHTML=SETS;
   $("langBtn").onclick=function(e){e.stopPropagation();openPop(this,"lang");};
   $("thBtn").onclick=function(e){e.stopPropagation();openPop(this,"th");};
   updateSets();
 }
 function setTab(t){
-  state.viewing=null;$("vPro").hidden=true;$("vShops").hidden=true;
+  state.viewing=null;$("vPro").hidden=true;
   state.tab=t;
   var first=me.name.split(" ")[0];
-  $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":t==="shops"?"Do'konlar":"Profilim";
-  $("hello").textContent=t==="home"?"Salom, "+first+". Kerakli ustani tanlang.":t==="saved"?"Keyinroq bogʻlanish uchun belgilaganlaringiz.":t==="chat"?"Ustalar va mijozlar bilan yozishmalar.":t==="shops"?"Qurilish materiallari va narxlar":first+" · "+(me.role==="usta"?"usta":"mijoz");
+  $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":"Profilim";
+  $("hello").textContent=t==="home"?"Salom, "+first+". Kerakli ustani tanlang.":t==="saved"?"Keyinroq bogʻlanish uchun belgilaganlaringiz.":t==="chat"?"Ustalar va mijozlar bilan yozishmalar.":first+" · "+(me.role==="usta"?"usta":"mijoz");
   $("vHome").hidden=t!=="home";
   $("vMe").hidden=t!=="me";
-  var other=t==="me"||t==="chat"||t==="shops";
+  var other=t==="me"||t==="chat";
   $("vChat").hidden=t!=="chat";
   $("list").hidden=other;
   $("count").hidden=other;
   document.querySelectorAll("nav.tabs button").forEach(function(b){
     if(b.getAttribute("data-tab")===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  if(t==="me")renderMe();
-  else if(t==="chat")renderChat();
-  else if(t==="shops")showShops();
-  else render();
+  if(t==="me")renderMe();else if(t==="chat")renderChat();else render();
   window.scrollTo(0,0);
 }
 
@@ -426,6 +430,7 @@ function render(){
   }).join("");
 }
 
+/* Xabarlar */
 var CK="um_chats";
 function getChats(){return read(CK,[]);}
 function findPerson(key){
@@ -472,7 +477,7 @@ function renderChat(){
   });
   var keys=Object.keys(last).sort(function(a,b){return last[b].t-last[a].t;});
   if(!keys.length){
-    box.innerHTML='<div class="empty"><b>Xabarlar yoʻq</b>Ustalar sahifasida usta kartasidagi "Xabar" tugmasini bosib yozishni boshlang.</div>';
+    box.innerHTML='<div class="empty"><b>Xabarlar yoʻq</b>Ustalar sahifasida usta kartasidagi “Xabar” tugmasini bosib yozishni boshlang.</div>';
     return;
   }
   box.innerHTML='<div>'+keys.map(function(k){
@@ -484,6 +489,7 @@ function renderChat(){
   });
 }
 
+/* Loyihalar */
 var PK="um_proj";
 var EMO={"Elektrik":"⚡","Santexnik":"🚰","Quruvchi":"🧱","Duradgor":"🪚","Plitka ustasi":"🧩","Pardozchi":"🎨","Konditsioner ustasi":"❄️","Maishiy texnika":"🔧"};
 var SEEDP={
@@ -502,6 +508,7 @@ function projRow(key){
   var n=projsOf(key).length;
   return '<button type="button" class="proj" data-pro="'+esc(key)+'"><span>Loyihalar</span><em>'+(n?n+" ta":"Yoʻq")+'</em></button>';
 }
+/* Rasm va video: IndexedDB */
 var dbp=null, urls={};
 function db(){
   if(!dbp)dbp=new Promise(function(res,rej){
@@ -644,7 +651,7 @@ function refreshPro(){if(state.viewing)renderPro(state.viewing);else if(state.ta
 function openPro(key){
   var p=findPerson(key);if(!p)return;
   state.viewing=key;if(!me||key!==norm(me.phone))bump(key,"v");
-  ["vHome","vMe","vChat","list","count","vShops"].forEach(function(id){$(id).hidden=true;});
+  ["vHome","vMe","vChat","list","count"].forEach(function(id){$(id).hidden=true;});
   $("title").textContent=p.name;
   $("hello").textContent=(p.job||"Mijoz")+(p.region?" · "+p.region:"");
   $("vPro").hidden=false;renderPro(key);window.scrollTo(0,0);
@@ -670,6 +677,7 @@ function renderPro(key){
   var ph=$("phire");if(ph)ph.onclick=function(){hire(key);};
 }
 
+/* Yangi funksiyalar */
 var OK="um_ord", STK="um_st", ST=["Yangi","Qabul qilindi","Jarayonda","Bajarildi"], CMP=[];
 var CALC={
  "Plitka yotqizish":{u:"m²",lo:40000,hi:70000,mat:[["Plitka",1.1,"m²"],["Plitka yelimi",5,"kg"],["Fuga",0.4,"kg"],["Plitka krestlari",4,"dona"]]},
@@ -709,426 +717,20 @@ function showCmp(){
   $("dx").onclick=function(){d.close();};
   d.showModal();
 }
-
-/* Do'konlar */
-var SHOPS = [
-  {id:"sh1", name:"Qurilish Materiallari Markazi", region:"Toshkent",
-   address:"Chilonzor tumani, Bunyodkor shoh ko'chasi 12, 3-blok",
-   phone:"+998712001122", hours:"09:00–19:00 (Dush–Shan)",
-   items:{
-     "Plitka (kafel)":"80 000 – 150 000 so'm/m²",
-     "Plitka yelimi":"25 000 so'm/qop (25 kg)",
-     "Fuga (chok to'ldiruvchi)":"18 000 so'm (2 kg)",
-     "Plitka krestlari":"5 000 so'm (100 dona)",
-     "Bo'yoq (suvoq)":"45 000 so'm (5 l)",
-     "Gruntovka":"30 000 so'm (5 l)",
-     "Shpaklyovka":"22 000 so'm (25 kg)",
-     "Maskalovchi lenta":"8 000 so'm (50 m)",
-     "Gipsokarton":"55 000 so'm (1 list 1.2×2.5 m)",
-     "Metall profil (CD)":"18 000 so'm (3 m)",
-     "Tsement (M400)":"58 000 so'm/qop (50 kg)",
-     "Qum (yuvilgan)":"380 000 so'm/m³",
-     "G'isht (qizil)":"1 300 so'm/dona",
-     "Penoblok":"19 000 so'm/dona",
-     "Ruberoid":"48 000 so'm/rulon"
-   }},
-  {id:"sh2", name:"Elektro Uskunalar Do'koni", region:"Toshkent",
-   address:"Yunusobod tumani, Amir Temur ko'chasi 45A",
-   phone:"+998712003344", hours:"08:30–18:30 (har kuni)",
-   items:{
-     "Rozetka (Schneider)":"25 000 so'm dan",
-     "Vyklyuchatel (bir tugmali)":"18 000 so'm dan",
-     "Sim 2,5 mm² (mis)":"9 000 so'm/m",
-     "Sim 1,5 mm² (mis)":"6 500 so'm/m",
-     "Gofra (16 mm)":"3 000 so'm/m",
-     "Podrozetnik (beton)":"4 000 so'm",
-     "Avtomat (16A)":"35 000 so'm",
-     "LED lampochka (9W)":"12 000 so'm",
-     "Kabel VVG 3×2.5":"15 000 so'm/m",
-     "Rozetka ramkasi":"8 000 so'm",
-     "Avtomat (25A)":"42 000 so'm",
-     "Difavtomat (16A)":"85 000 so'm",
-     "LED lenta (5 m)":"45 000 so'm",
-     "Transformator 12V":"65 000 so'm",
-     "Kabel kanal (40×25)":"7 000 so'm/m"
-   }},
-  {id:"sh3", name:"Santexnika Dunyosi", region:"Samarqand",
-   address:"Registon ko'chasi 8, 1-qavat",
-   phone:"+998662004455", hours:"09:00–18:00 (Dush–Shan)",
-   items:{
-     "Polipropilen quvur (20 mm)":"12 000 so'm/m",
-     "Polipropilen quvur (25 mm)":"16 000 so'm/m",
-     "Fitinglar (burchak, troyka)":"6 000 – 12 000 so'm",
-     "Mahkamlagich (klipsa)":"2 000 so'm",
-     "Drenaj shlangi":"5 000 so'm/m",
-     "Unitaz (ekonom)":"450 000 so'm dan",
-     "Rakovina":"380 000 so'm dan",
-     "Smesitel (hammom)":"180 000 so'm dan",
-     "Kran (sharli)":"65 000 so'm",
-     "Unitaz bakchasi ichki qismi":"120 000 so'm",
-     "Vanna (akril)":"1 200 000 so'm dan",
-     "Dush kabina":"2 500 000 so'm dan",
-     "Sifon":"35 000 so'm",
-     "Gofra (kanalizatsiya)":"8 000 so'm/m",
-     "Suvoq nasosi":"280 000 so'm"
-   }},
-  {id:"sh4", name:"Konditsioner va Klimat Servis", region:"Toshkent",
-   address:"Mirobod tumani, Afrosiyob ko'chasi 5, 2-qavat",
-   phone:"+998712005566", hours:"09:00–20:00 (har kuni)",
-   items:{
-     "Mis quvur (1/4\")":"35 000 so'm/m",
-     "Mis quvur (3/8\")":"42 000 so'm/m",
-     "Kronshteyn (tashqi blok)":"150 000 so'm/to'plam",
-     "Drenaj shlangi":"5 000 so'm/m",
-     "Kabel (4×1.5)":"12 000 so'm/m",
-     "Konditsioner (7 000 BTU)":"3 200 000 so'm dan",
-     "Konditsioner (12 000 BTU)":"4 100 000 so'm dan",
-     "Inverter konditsioner":"5 800 000 so'm dan",
-     "Freon R410A (1 kg)":"180 000 so'm",
-     "Antivibratsion podkladka":"15 000 so'm/to'plam",
-     "Kondensator tozalagich":"45 000 so'm",
-     "Termostat":"95 000 so'm",
-     "Izolyatsiya lenta":"12 000 so'm/rulon",
-     "Gaz nasosi":"1 800 000 so'm",
-     "Manometr to'plami":"320 000 so'm"
-   }},
-  {id:"sh5", name:"Buxoro Qurilish Bazasi", region:"Buxoro",
-   address:"Mustaqillik ko'chasi 120, savdo markazi yonida",
-   phone:"+998652006677", hours:"08:00–19:00 (har kuni)",
-   items:{
-     "Plitka (pol)":"70 000 – 120 000 so'm/m²",
-     "Plitka yelimi":"22 000 so'm/qop (25 kg)",
-     "Bo'yoq (ichki ish)":"40 000 so'm (5 l)",
-     "Shpaklyovka (tayyor)":"20 000 so'm (25 kg)",
-     "Gruntovka (chuqur)":"28 000 so'm (5 l)",
-     "Tsement (M400)":"55 000 so'm/qop (50 kg)",
-     "Qum (yuvilgan)":"350 000 so'm/m³",
-     "G'isht (qizil)":"1 200 so'm/dona",
-     "Penoblok":"18 000 so'm/dona",
-     "Ruberoid":"45 000 so'm/rulon",
-     "Armatura (12 mm)":"14 000 so'm/m",
-     "Shifer":"85 000 so'm/list",
-     "Polistirol (5 sm)":"45 000 so'm/m²",
-     "Quruq suvoq":"28 000 so'm/qop",
-     "Beton aralashma":"65 000 so'm/qop"
-   }},
-  {id:"sh6", name:"Andijon Qurilish Market", region:"Andijon",
-   address:"Bobur shoh ko'chasi 78, 1-qavat",
-   phone:"+998742007788", hours:"08:30–19:00 (har kuni)",
-   items:{
-     "Tsement (M500)":"62 000 so'm/qop (50 kg)",
-     "Qum (daryo)":"320 000 so'm/m³",
-     "G'isht (silikat)":"1 100 so'm/dona",
-     "Penoblok (300 mm)":"22 000 so'm/dona",
-     "Armatura (10 mm)":"11 500 so'm/m",
-     "Plitka (devor)":"65 000 – 110 000 so'm/m²",
-     "Plitka yelimi":"24 000 so'm/qop",
-     "Bo'yoq (tashqi)":"55 000 so'm (5 l)",
-     "Gipsokarton (nam)":"62 000 so'm/list",
-     "Profil (UD)":"12 000 so'm (3 m)",
-     "Shpaklyovka (finish)":"35 000 so'm (25 kg)",
-     "Gruntovka":"27 000 so'm (5 l)",
-     "Ruberoid":"42 000 so'm/rulon",
-     "Polistirol":"40 000 so'm/m²",
-     "Quruq suvoq":"26 000 so'm/qop"
-   }},
-  {id:"sh7", name:"Farg'ona Elektro Market", region:"Fargʻona",
-   address:"Al-Farg'oniy ko'chasi 15, savdo markazi",
-   phone:"+998732008899", hours:"09:00–18:30 (Dush–Shan)",
-   items:{
-     "Rozetka (Legrand)":"32 000 so'm dan",
-     "Vyklyuchatel (ikki tugmali)":"28 000 so'm dan",
-     "Sim 4 mm² (mis)":"14 000 so'm/m",
-     "Sim 6 mm² (mis)":"22 000 so'm/m",
-     "Gofra (20 mm)":"4 500 so'm/m",
-     "Podrozetnik (gips)":"3 500 so'm",
-     "Avtomat (32A)":"48 000 so'm",
-     "LED panel (36W)":"85 000 so'm",
-     "Kabel VVG 3×1.5":"11 000 so'm/m",
-     "Rozetka ramkasi (2-li)":"15 000 so'm",
-     "Stabilizator 5 kVt":"1 200 000 so'm",
-     "UPS 1000VA":"950 000 so'm",
-     "LED proektor":"180 000 so'm",
-     "Kabel kanal (60×40)":"12 000 so'm/m",
-     "Avtomat qutisi (12 modul)":"95 000 so'm"
-   }},
-  {id:"sh8", name:"Namangan Santexnika Markazi", region:"Namangan",
-   address:"Navoiy ko'chasi 42, 2-qavat",
-   phone:"+998692009900", hours:"09:00–19:00 (har kuni)",
-   items:{
-     "Polipropilen quvur (32 mm)":"22 000 so'm/m",
-     "Metalloplastik quvur":"28 000 so'm/m",
-     "Fitinglar (to'plam)":"15 000 – 35 000 so'm",
-     "Kran (oshxona)":"95 000 so'm dan",
-     "Smesitel (oshxona)":"220 000 so'm dan",
-     "Unitaz (kompakt)":"650 000 so'm dan",
-     "Rakovina (oshxona)":"420 000 so'm dan",
-     "Vanna (choy)":"1 800 000 so'm dan",
-     "Dush kabina (kvadrat)":"3 200 000 so'm dan",
-     "Sifon (ikki tomonlama)":"48 000 so'm",
-     "Kanalizatsiya quvuri (110 mm)":"18 000 so'm/m",
-     "Revisiya":"25 000 so'm",
-     "Nasos (suv)":"450 000 so'm dan",
-     "Filtr (suv)":"180 000 so'm",
-     "Issiq suv isitgich":"1 100 000 so'm dan"
-   }},
-  {id:"sh9", name:"Qashqadaryo Qurilish Ombori", region:"Qashqadaryo",
-   address:"Qarshi shahri, Mustaqillik ko'chasi 55",
-   phone:"+998752001122", hours:"08:00–18:00 (Dush–Shan)",
-   items:{
-     "Tsement (M400)":"52 000 so'm/qop",
-     "Qum (toza)":"290 000 so'm/m³",
-     "G'isht (qizil)":"1 050 so'm/dona",
-     "Penoblok":"16 500 so'm/dona",
-     "Armatura (14 mm)":"16 000 so'm/m",
-     "Plitka (pol)":"55 000 – 95 000 so'm/m²",
-     "Plitka yelimi":"20 000 so'm/qop",
-     "Bo'yoq (ichki)":"35 000 so'm (5 l)",
-     "Shpaklyovka":"18 000 so'm (25 kg)",
-     "Gruntovka":"24 000 so'm (5 l)",
-     "Gipsokarton":"48 000 so'm/list",
-     "Profil (CD)":"15 000 so'm (3 m)",
-     "Ruberoid":"38 000 so'm/rulon",
-     "Polistirol (3 sm)":"28 000 so'm/m²",
-     "Beton aralashma":"58 000 so'm/qop"
-   }},
-  {id:"sh10", name:"Xorazm Qurilish va Elektro", region:"Xorazm",
-   address:"Urganch, Al-Xorazmiy ko'chasi 30",
-   phone:"+998622003344", hours:"09:00–19:00 (har kuni)",
-   items:{
-     "Rozetka (universal)":"18 000 so'm dan",
-     "Vyklyuchatel":"15 000 so'm dan",
-     "Sim 2,5 mm²":"8 000 so'm/m",
-     "Kabel VVG 3×2.5":"13 500 so'm/m",
-     "Avtomat (16A)":"32 000 so'm",
-     "LED lampochka":"10 000 so'm",
-     "Plitka (kafel)":"60 000 – 100 000 so'm/m²",
-     "Tsement":"54 000 so'm/qop",
-     "Qum":"310 000 so'm/m³",
-     "G'isht":"1 150 so'm/dona",
-     "Polipropilen quvur (20 mm)":"11 000 so'm/m",
-     "Kran (sharli)":"55 000 so'm",
-     "Bo'yoq":"38 000 so'm (5 l)",
-     "Shpaklyovka":"19 000 so'm (25 kg)",
-     "Gipsokarton":"50 000 so'm/list"
-   }},
-  {id:"sh11", name:"Toshkent Plitka va Bo'yoq Markazi", region:"Toshkent",
-   address:"Sergeli tumani, Yangiobod ko'chasi 8",
-   phone:"+998712004455", hours:"09:00–18:00 (Dush–Shan)",
-   items:{
-     "Plitka (pol, 60×60)":"95 000 – 180 000 so'm/m²",
-     "Plitka (devor, 30×60)":"75 000 – 140 000 so'm/m²",
-     "Mozaika plitka":"220 000 so'm/m²",
-     "Plitka yelimi (premium)":"38 000 so'm/qop",
-     "Fuga (rangli)":"28 000 so'm (2 kg)",
-     "Bo'yoq (ichki, mat)":"48 000 so'm (5 l)",
-     "Bo'yoq (tashqi, akril)":"65 000 so'm (5 l)",
-     "Gruntovka (chuqur)":"32 000 so'm (5 l)",
-     "Shpaklyovka (finish)":"42 000 so'm (25 kg)",
-     "Maskalovchi lenta":"9 000 so'm (50 m)",
-     "Rulon bo'yoq":"12 000 so'm",
-     "Cho'tka to'plami":"25 000 so'm",
-     "Gipsokarton":"58 000 so'm/list",
-     "Profil (CD)":"19 000 so'm (3 m)",
-     "Laminat (8 mm)":"85 000 so'm/m²"
-   }},
-  {id:"sh12", name:"Samarqand Elektro va Maishiy", region:"Samarqand",
-   address:"Mirzo Ulug'bek ko'chasi 22",
-   phone:"+998662005566", hours:"08:30–19:00 (har kuni)",
-   items:{
-     "Rozetka (schneider)":"28 000 so'm dan",
-     "Vyklyuchatel":"22 000 so'm dan",
-     "Sim 2,5 mm²":"9 500 so'm/m",
-     "Kabel VVG 3×2.5":"16 000 so'm/m",
-     "Avtomat (16A)":"38 000 so'm",
-     "LED lampochka (12W)":"15 000 so'm",
-     "Stabilizator 3 kVt":"780 000 so'm",
-     "UPS 600VA":"450 000 so'm",
-     "Kabel kanal":"8 000 so'm/m",
-     "Avtomat qutisi":"75 000 so'm",
-     "Maishiy texnika simi":"6 000 so'm/m",
-     "Uzatgich (5 m)":"45 000 so'm",
-     "LED lenta":"50 000 so'm (5 m)",
-     "Transformator":"70 000 so'm",
-     "Rozetka ramkasi":"10 000 so'm"
-   }},
-  {id:"sh13", name:"Buxoro Santexnika va Quvur", region:"Buxoro",
-   address:"Ibn Sino ko'chasi 17, 1-qavat",
-   phone:"+998652007788", hours:"09:00–18:30 (Dush–Shan)",
-   items:{
-     "Polipropilen quvur (20 mm)":"11 500 so'm/m",
-     "Polipropilen quvur (25 mm)":"15 500 so'm/m",
-     "Fitinglar":"5 500 – 14 000 so'm",
-     "Kran (sharli)":"58 000 so'm",
-     "Smesitel (hammom)":"165 000 so'm dan",
-     "Unitaz":"480 000 so'm dan",
-     "Rakovina":"350 000 so'm dan",
-     "Sifon":"32 000 so'm",
-     "Drenaj shlangi":"4 500 so'm/m",
-     "Kanalizatsiya quvuri":"16 000 so'm/m",
-     "Nasos (suv)":"380 000 so'm dan",
-     "Filtr":"150 000 so'm",
-     "Issiq suv isitgich":"980 000 so'm dan",
-     "Vanna":"1 100 000 so'm dan",
-     "Dush kabina":"2 200 000 so'm dan"
-   }},
-  {id:"sh14", name:"Andijon Qurilish va Armatura", region:"Andijon",
-   address:"Navoiy shoh ko'chasi 95",
-   phone:"+998742008899", hours:"08:00–19:00 (har kuni)",
-   items:{
-     "Tsement (M400)":"56 000 so'm/qop",
-     "Tsement (M500)":"64 000 so'm/qop",
-     "Qum":"300 000 so'm/m³",
-     "G'isht":"1 180 so'm/dona",
-     "Penoblok":"17 500 so'm/dona",
-     "Armatura (8 mm)":"9 500 so'm/m",
-     "Armatura (12 mm)":"13 500 so'm/m",
-     "Armatura (16 mm)":"18 000 so'm/m",
-     "Shifer":"80 000 so'm/list",
-     "Ruberoid":"40 000 so'm/rulon",
-     "Polistirol":"38 000 so'm/m²",
-     "Beton aralashma":"60 000 so'm/qop",
-     "Quruq suvoq":"25 000 so'm/qop",
-     "Gipsokarton":"52 000 so'm/list",
-     "Profil":"16 000 so'm (3 m)"
-   }},
-  {id:"sh15", name:"Farg'ona Umumiy Qurilish Bazasi", region:"Fargʻona",
-   address:"Mustaqillik ko'chasi 110",
-   phone:"+998732009900", hours:"08:30–18:30 (har kuni)",
-   items:{
-     "Plitka (kafel)":"70 000 – 130 000 so'm/m²",
-     "Plitka yelimi":"23 000 so'm/qop",
-     "Bo'yoq":"42 000 so'm (5 l)",
-     "Shpaklyovka":"21 000 so'm (25 kg)",
-     "Gruntovka":"26 000 so'm (5 l)",
-     "Tsement":"53 000 so'm/qop",
-     "Qum":"305 000 so'm/m³",
-     "G'isht":"1 120 so'm/dona",
-     "Penoblok":"17 000 so'm/dona",
-     "Gipsokarton":"51 000 so'm/list",
-     "Rozetka":"20 000 so'm dan",
-     "Sim 2,5 mm²":"8 500 so'm/m",
-     "Polipropilen quvur":"12 500 so'm/m",
-     "Kran":"60 000 so'm",
-     "LED lampochka":"11 000 so'm"
-   }}
-];
-
-function shopMatches(s, q){
-  if(!q) return true;
-  q = q.toLowerCase();
-  if(s.name.toLowerCase().indexOf(q) > -1) return true;
-  if(s.region.toLowerCase().indexOf(q) > -1) return true;
-  if(s.address.toLowerCase().indexOf(q) > -1) return true;
-  for(var k in s.items){ if(k.toLowerCase().indexOf(q) > -1) return true; }
-  return false;
-}
-
-function renderShopsList(){
-  var q = state.shopFilter || "";
-  var list = SHOPS.filter(function(s){ return shopMatches(s, q); });
-  var html = '<div class="finder"><input id="sq" type="search" placeholder="Do\'kon yoki material nomi" value="'+esc(q)+'" aria-label="Qidiruv"></div>' +
-    '<div class="count">'+list.length+' ta do\'kon</div>';
-  if(!list.length){
-    html += '<div class="empty"><b>Topilmadi</b>Boshqa nom bilan qidirib ko\'ring.</div>';
-  } else {
-    html += '<div class="list">' + list.map(function(s){
-      return '<button type="button" class="inb" data-shop="'+esc(s.id)+'">' +
-        '<div class="mono" style="background:linear-gradient(#ff9f0a,#ff6b00)" aria-hidden="true">'+esc(s.name.charAt(0))+'</div>' +
-        '<div class="who"><b>'+esc(s.name)+'</b><span>'+esc(s.address)+'</span></div>' +
-        '<em>'+esc(s.hours)+'</em></button>';
-    }).join("") + '</div>';
-  }
-  return html;
-}
-
-function bindShopsList(){
-  var q = $("sq");
-  if(q) q.oninput = function(e){
-    state.shopFilter = e.target.value;
-    $("vShops").innerHTML = renderShopsList();
-    bindShopsList();
-    var nq = $("sq");
-    if(nq){ nq.focus(); try{ nq.setSelectionRange(nq.value.length, nq.value.length); }catch(err){} }
-  };
-  $("vShops").querySelectorAll("[data-shop]").forEach(function(b){
-    b.onclick = function(){ openShop(b.getAttribute("data-shop")); };
-  });
-}
-
-function showShops(filter, openId){
-  state.shopFilter = filter || "";
-  $("vShops").innerHTML = renderShopsList();
-  bindShopsList();
-  if(openId) openShop(openId);
-  window.scrollTo(0,0);
-}
-
-function openShop(id){
-  var s = SHOPS.find(function(x){return x.id === id;});
-  if(!s) return;
-  var items = Object.keys(s.items).map(function(k){
-    return '<div class="row"><div style="display:flex;justify-content:space-between;gap:12px"><span>'+esc(k)+'</span><span style="color:var(--muted);text-align:right;flex:none">'+esc(s.items[k])+'</span></div></div>';
-  }).join("");
-  $("vShops").innerHTML =
-    '<button class="link" type="button" id="sback2">‹ Do\'konlar</button>' +
-    '<div class="list" style="margin-top:8px"><div class="row">' +
-      '<h3 class="name">'+esc(s.name)+'</h3>' +
-      '<p class="about" style="margin:4px 0 10px">'+esc(s.address)+'</p>' +
-      '<div class="facts" style="grid-template-columns:repeat(2,auto)">' +
-        '<div><small>Hudud</small>'+esc(s.region)+'</div>' +
-        '<div><small>Ish vaqti</small>'+esc(s.hours)+'</div>' +
-      '</div>' +
-      '<div class="acts"><a class="btn" href="tel:'+esc(s.phone)+'">Qo\'ng\'iroq</a>' +
-      '<a class="btn alt" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text='+encodeURIComponent(s.address)+'">Xarita</a></div>' +
-    '</div></div>' +
-    '<div class="sh"><h2>Mahsulotlar</h2></div>' +
-    '<div class="list">' + items + '</div>' +
-    '<p class="about" style="margin:10px 4px;font-size:13px">Narxlar taxminiy va vaqt o\'tishi bilan o\'zgarishi mumkin. Aniq narxni do\'kon bilan aniqlashtiring.</p>';
-  $("title").textContent = s.name;
-  $("hello").textContent = s.region + " · " + s.hours;
-  $("sback2").onclick = function(){
-    $("title").textContent = "Do'konlar";
-    $("hello").textContent = "Qurilish materiallari va narxlar";
-    showShops(state.shopFilter);
-  };
-  window.scrollTo(0,0);
-}
-
 function calc(){
   var d=$("dlg");
   d.innerHTML='<div class="dh"><b>Narx hisoblagich</b><button class="link" type="button" id="dx">Yopish</button></div><label for="cJob">Ish turi</label><select id="cJob">'+Object.keys(CALC).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join("")+'</select><label for="cQty" id="cLab"></label><input id="cQty" type="number" min="1" value="10" inputmode="decimal"><div id="cOut"></div>';
   function up(){
     var c=CALC[$("cJob").value], q=Math.max(0,+$("cQty").value||0);
     $("cLab").textContent="Hajmi ("+c.u+")";
-    var matNames = c.mat.map(function(m){return m[0];});
-    var shopsWith = SHOPS.filter(function(s){
-      return matNames.some(function(n){ return s.items[n] !== undefined; });
-    });
-    var shopHtml = "";
-    if(shopsWith.length){
-      shopHtml = '<div class="list" style="margin-top:10px"><div class="row"><b>Bu materiallar bor do\'konlar</b>' +
-        shopsWith.map(function(s){
-          return '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>'+esc(s.name)+'</span><button class="link" type="button" data-cshop="'+esc(s.id)+'">Ko\'rish</button></div>';
-        }).join("") + '</div></div>';
-    }
     $("cOut").innerHTML='<div class="list" style="margin-top:16px"><div class="row"><small style="color:var(--muted)">Ish haqi (taxminiy)</small><div style="font-size:22px;font-weight:700">'+sp(c.lo*q)+" – "+sp(c.hi*q)+' soʻm</div></div><div class="row"><b>Kerakli materiallar</b>'+
       c.mat.map(function(m){return '<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:4px"><span>'+m[0]+'</span><span>'+(Math.round(m[1]*q*10)/10)+" "+m[2]+'</span></div>';}).join("")+
-      '</div></div>'+shopHtml+'<p class="about" style="margin:10px 4px">Narxlar taxminiy, ustaga qarab farq qiladi. Aniq narxni usta bilan kelishing.</p>';
-    $("cOut").querySelectorAll("[data-cshop]").forEach(function(b){
-      b.onclick=function(){
-        var id=b.getAttribute("data-cshop");
-        d.close();
-        setTab("shops");
-        openShop(id);
-      };
-    });
+      '</div></div><p class="about" style="margin:10px 4px">Narxlar taxminiy, ustaga qarab farq qiladi. Aniq narxni usta bilan kelishing.</p>';
   }
   $("dx").onclick=function(){d.close();};
   $("cJob").onchange=up;$("cQty").oninput=up;up();
   d.showModal();
 }
-
 function hire(key){
   var d=$("dlg"), p=findPerson(key);
   d.innerHTML='<div class="dh"><b>'+esc(p.name)+'</b><button class="link" type="button" id="dx">Bekor qilish</button></div><label for="oTxt">Qanday ish kerak?</label><textarea id="oTxt" rows="3" maxlength="300" placeholder="Masalan: hammomga 14 m² plitka"></textarea><div class="err" id="oerr" role="alert"></div><button class="btn wide" type="button" id="osend">Buyurtma yuborish</button>';
@@ -1157,7 +759,7 @@ function renderOrd(){
   box.innerHTML='<div class="sh"><h2>'+(usta?"Buyurtmalar":"Buyurtmalarim")+'</h2></div><div class="list">'+os.map(function(o){
     var p=findPerson(usta?o.c:o.m);
     var h='<div class="row"><b>'+esc(p?p.name:"Foydalanuvchi")+'</b><p class="about" style="margin:2px 0 8px">'+esc(o.txt)+'</p><div class="steps">'+ST.map(function(t,i){return '<span class="'+(i<=o.st?"on":"")+'">'+t+'</span>';}).join("")+'</div>';
-    if(usta&&o.st<3)h+='<button type="button" class="btn alt wide" data-adv="'+o.id+'">"'+ST[o.st+1]+'" deb belgilash</button>';
+    if(usta&&o.st<3)h+='<button type="button" class="btn alt wide" data-adv="'+o.id+'">“'+ST[o.st+1]+'” deb belgilash</button>';
     if(!usta&&o.st===3)h+=o.rv?'<p class="about" style="margin:0">'+stars(o.rv.n)+' '+esc(o.rv.txt)+'</p>'
       :'<div class="rv" data-rv="'+o.id+'" data-val="0"><div class="stars">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'" aria-label="'+n+' yulduz">☆</button>';}).join("")+'</div><input placeholder="Sharh (ixtiyoriy)" maxlength="200" aria-label="Sharh"><button type="button" class="btn wide" data-send>Sharh yuborish</button></div>';
     return h+'</div>';
@@ -1188,9 +790,10 @@ function revBox(key){
   }).join("")+'</div>';
 }
 
+/* Til va rejim */
 var LANG=read("um_lang","lat"), TH=read("um_th","auto");
-var SETS='<button type="button" class="iconbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Til">🌐</button>'+
-         '<button type="button" class="iconbtn" id="thBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Koʻrinish">'+(TH==="dark"?"🌙":TH==="light"?"☀️":"🌓")+'</button>';
+var SETS='<button type="button" data-nt="1" class="iconbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Til">🌐</button>'+
+         '<button type="button" data-nt="1" class="iconbtn" id="thBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Koʻrinish">'+(TH==="dark"?"🌙":TH==="light"?"☀️":"🌓")+'</button>';
 function applyTheme(){var r=document.documentElement;if(TH==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",TH);}
 function setTheme(v){
   TH=v;write("um_th",v);applyTheme();
@@ -1200,7 +803,7 @@ function setTheme(v){
 function setLang(v){
   LANG=v;write("um_lang",v);
   document.documentElement.lang=v==="ru"?"ru":"uz";
-  updateSets();
+  trWalk(document.body);updateSets();
 }
 function updateSets(){
   var lb=$("langBtn"), tb=$("thBtn");
@@ -1208,6 +811,80 @@ function updateSets(){
   if(tb)tb.setAttribute("aria-label","Koʻrinish: "+(TH==="auto"?"Avto":TH==="light"?"Kunduzgi":"Tungi"));
 }
 
+var TO=new WeakMap(), AO=new WeakMap();
+var RU={"Ishonchli usta, yaqin joyda": "Надёжный мастер рядом", "Elektrik, santexnik, duradgor va boshqa ustalarni topib, bevosita bogʻlaning.": "Находите электриков, сантехников, плотников и других мастеров и связывайтесь напрямую.", "Kim sifatida kirasiz?": "Кто вы?", "Men mijozman": "Я клиент", "Kerakli ustani qidiraman": "Ищу мастера", "Men ustaman": "Я мастер", "Mijozlar meni topsin": "Пусть клиенты найдут меня", "Akkauntim bor, kirish": "У меня есть аккаунт, войти", "‹ Orqaga": "‹ Назад", "Ism": "Имя", "Telefon raqam": "Номер телефона", "Telefon": "Телефон", "Kasb": "Профессия", "Hudud": "Регион", "Telegram (ixtiyoriy)": "Telegram (необязательно)", "Narx (masalan: 100 000 soʻmdan)": "Цена (например: от 100 000 сум)", "Tajriba (yil)": "Опыт (лет)", "Kafolat muddati (oy)": "Гарантия (мес.)", "Oʻzingiz haqingizda": "О себе", "Usta sifatida roʻyxatdan oʻtish": "Регистрация мастера", "Mijoz sifatida roʻyxatdan oʻtish": "Регистрация клиента", "Akkauntga kirish": "Вход в аккаунт", "Kirish": "Войти", "Roʻyxatdan oʻtish": "Зарегистрироваться", "Telefon raqamni toʻliq kiriting: +998 90 123 45 67": "Введите номер полностью: +998 90 123 45 67", "Bu raqam topilmadi. Avval roʻyxatdan oʻting.": "Номер не найден. Сначала зарегистрируйтесь.", "Ismingizni kiriting.": "Введите имя.", "Bu raqam roʻyxatdan oʻtgan. Orqaga qaytib, Kirish ni tanlang.": "Номер уже зарегистрирован. Вернитесь и выберите «Войти».", "Ustalar": "Мастера", "Xabarlar": "Сообщения", "Saqlanganlar": "Избранное", "Profil": "Профиль", "Usta toping": "Найти мастера", "Saqlangan ustalar": "Избранные мастера", "Profilim": "Мой профиль", "Keyinroq bogʻlanish uchun belgilaganlaringiz.": "Мастера, которых вы отметили.", "Ustalar va mijozlar bilan yozishmalar.": "Переписка с мастерами и клиентами.", "Ism yoki ish turi boʻyicha qidiring": "Поиск по имени или виду работ", "Barcha hudud": "Все регионы", "Reyting boʻyicha": "По рейтингу", "Tajriba boʻyicha": "По опыту", "Yangilar oldin": "Сначала новые", "Toshkent": "Ташкент", "Samarqand": "Самарканд", "Buxoro": "Бухара", "Andijon": "Андижан", "Fargʻona": "Фергана", "Namangan": "Наманган", "Qashqadaryo": "Кашкадарья", "Xorazm": "Хорезм", "Elektrik": "Электрик", "Santexnik": "Сантехник", "Quruvchi": "Строитель", "Duradgor": "Плотник", "Plitka ustasi": "Плиточник", "Pardozchi": "Отделочник", "Konditsioner ustasi": "Мастер по кондиционерам", "Maishiy texnika": "Бытовая техника", "Hammasi": "Все", "Bugun boʻsh": "Свободен сегодня", "Siz usta sifatida roʻyxatdan oʻtgansiz. Profilingiz mijozlarga koʻrinadi.": "Вы зарегистрированы как мастер. Ваш профиль виден клиентам.", "Narx hisoblagich": "Калькулятор цены", "Smeta va materiallar": "Смета и материалы", "Tajriba": "Опыт", "Narx": "Цена", "Qoʻngʻiroq qilish": "Позвонить", "Xabar": "Написать", "Bu sizning profilingiz": "Это ваш профиль", "Yangi": "Новый", "Loyihalar": "Проекты", "Yoʻq": "Нет", "Hali hech kim saqlanmagan": "Пока никого нет", "Usta kartasidagi ★ tugmasini bosing, usta shu yerda paydo boʻladi.": "Нажмите ★ на карточке мастера, и он появится здесь.", "Hech narsa topilmadi": "Ничего не найдено", "Boshqa kasb yoki hududni tanlab koʻring.": "Попробуйте другую профессию или регион.", "Xabarlar yoʻq": "Сообщений нет", "Ustalar sahifasida usta kartasidagi “Xabar” tugmasini bosib yozishni boshlang.": "Нажмите «Написать» на карточке мастера, чтобы начать переписку.", "Bu namunaviy profil, javob kelmaydi. Haqiqiy roʻyxatdan oʻtgan ustalarga yozing.": "Это демо-профиль, ответа не будет. Пишите зарегистрированным мастерам.", "Birinchi xabarni yozing.": "Напишите первое сообщение.", "Xabar yozing": "Напишите сообщение", "Yuborish": "Отправить", "Foydalanuvchi": "Пользователь", "Mijoz": "Клиент", "Usta": "Мастер", "Rol": "Роль", "Kafolat": "Гарантия", "Koʻrishlar": "Просмотры", "Qoʻngʻiroqlar": "Звонки", "Akkauntdan chiqish": "Выйти из аккаунта", "Bugun boʻshman": "Я свободен сегодня", "✓ Bugun boʻshman (oʻchirish)": "✓ Я свободен сегодня (снять)", "+ Qoʻshish": "+ Добавить", "Hali loyiha yoʻq": "Проектов пока нет", "Bajargan ishingizni rasm yoki video bilan qoʻshing.": "Добавьте свои работы с фото или видео.", "Loyihalar yoʻq": "Нет проектов", "Usta hali loyiha qoʻshmagan.": "Мастер ещё не добавил проекты.", "Yopish": "Закрыть", "Loyihani oʻchirish": "Удалить проект", "Ha, oʻchirish": "Да, удалить", "Yangi loyiha": "Новый проект", "Bekor qilish": "Отмена", "Nomi": "Название", "Tavsif": "Описание", "Rasm yoki video tanlash": "Выбрать фото или видео", "Masalan: Hammom taʼmiri": "Например: ремонт ванной", "Loyiha nomini kiriting.": "Введите название проекта.", "Rasm, video yoki tavsif qoʻshing.": "Добавьте фото, видео или описание.", "Video hajmi 60 MB dan oshmasligi kerak.": "Видео не должно превышать 60 МБ.", "Saqlanmoqda…": "Сохранение…", "Saqlash": "Сохранить", "Faylni saqlab boʻlmadi. Boshqa rasm yoki videoni sinab koʻring.": "Не удалось сохранить файл. Попробуйте другое фото или видео.", "Profilni ulashish": "Поделиться профилем", "Ishga yollash": "Нанять", "Havola nusxalandi": "Ссылка скопирована", "Sharhlar": "Отзывы", "Tasdiqlangan: ish bajarilgan": "Подтверждено: работа выполнена", "Buyurtmalar": "Заказы", "Buyurtmalarim": "Мои заказы", "Qabul qilindi": "Принят", "Jarayonda": "В работе", "Bajarildi": "Выполнен", "Sharh (ixtiyoriy)": "Отзыв (необязательно)", "Sharh yuborish": "Отправить отзыв", "Avval yulduzni tanlang": "Сначала выберите оценку", "Qanday ish kerak?": "Какая работа нужна?", "Masalan: hammomga 14 m² plitka": "Например: плитка в ванной, 14 м²", "Buyurtma yuborish": "Отправить заказ", "Ish tavsifini yozing.": "Опишите работу.", "Ustalarni taqqoslash": "Сравнение мастеров", "+ Taqqoslash": "+ Сравнить", "✓ Taqqoslanmoqda": "✓ В сравнении", "Reyting": "Рейтинг", "Bugun": "Сегодня", "Boʻsh": "Свободен", "Ish turi": "Вид работ", "Ish haqi (taxminiy)": "Стоимость работ (примерно)", "Kerakli materiallar": "Необходимые материалы", "Narxlar taxminiy, ustaga qarab farq qiladi. Aniq narxni usta bilan kelishing.": "Цены примерные и зависят от мастера. Точную цену уточняйте у мастера.", "Plitka yotqizish": "Укладка плитки", "Elektr nuqtasi (rozetka, chiroq)": "Электроточка (розетка, светильник)", "Quvur almashtirish": "Замена труб", "Devor boʻyash": "Покраска стен", "Konditsioner oʻrnatish": "Установка кондиционера", "Til": "Язык", "Koʻrinish": "Оформление", "Avto": "Авто", "Kunduzgi": "Светлая", "Tungi": "Тёмная"};
+var CY={a:"а",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з",sh:"ш",ch:"ч",yo:"ё",yu:"ю",ya:"я",ye:"е","oʻ":"ў","gʻ":"ғ"};
+function toCyr(t){
+  return t.replace(/(sh|ch|yo(?![ʻ‘’'])|yu|ya|ye|o[ʻ‘’']|g[ʻ‘’']|[a-z])|[ʼʻ’‘']/gi,function(m,x,off,str){
+    if(!x)return "ъ";
+    var k=x.toLowerCase();
+    if(k.length===2&&!/[a-z]/.test(k.charAt(1)))k=k.charAt(0)+"ʻ";
+    var v=CY[k];
+    if(k==="e"&&(off===0||!/[a-zʻʼ]/i.test(str.charAt(off-1))))v="э";
+    if(x.length>1&&x===x.toUpperCase())return v.toUpperCase();
+    return x.charAt(0)!==x.charAt(0).toLowerCase()?v.charAt(0).toUpperCase()+v.slice(1):v;
+  });
+}
+function ruPat(c){
+  var m,n,k,h;
+  if(m=c.match(/^(\d+) ta usta$/))return "Мастеров: "+m[1];
+  if(m=c.match(/^(\d+) yil$/)){n=+m[1];k=n%10;h=n%100;return n+" "+(k===1&&h!==11?"год":(k>1&&k<5&&(h<10||h>20))?"года":"лет");}
+  if(m=c.match(/^(\d+) oy$/))return m[1]+" мес.";
+  if(m=c.match(/^(\d+) ta$/))return m[1]+" шт.";
+  if(m=c.match(/^Kafolat (\d+) oy$/))return "Гарантия "+m[1]+" мес.";
+  if(m=c.match(/^Salom, (.+)\. Kerakli ustani tanlang\.$/))return "Привет, "+m[1]+". Выберите нужного мастера.";
+  if(m=c.match(/^(.+) · (usta|mijoz)$/))return m[1]+" · "+(m[2]==="usta"?"мастер":"клиент");
+  if(m=c.match(/^“(.+)” deb belgilash$/))return "Отметить: «"+(RU[m[1]]||m[1])+"»";
+  if(m=c.match(/^Taqqoslash \((\d+)\)$/))return "Сравнить ("+m[1]+")";
+  if(m=c.match(/^Hajmi \((.+)\)$/))return "Объём ("+m[1]+")";
+  if(c.indexOf("Siz: ")===0)return "Вы: "+c.slice(5);
+}
+function tr(t){
+  if(LANG==="lat")return t;
+  if(LANG==="cyr")return /^\s*@/.test(t)?t:toCyr(t);
+  var m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), r=RU[m[2]];
+  if(r===undefined)r=ruPat(m[2]);
+  return r===undefined?t:m[1]+r+m[3];
+}
+function skip(el){return !el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.nodeName)||(el.closest&&el.closest("[data-nt]"));}
+function trText(n){
+  if(skip(n.parentNode))return;
+  var v=n.nodeValue, r=TO.get(n);
+  if(!v.trim())return;
+  var o=(r&&v===r.t)?r.o:v;
+  if(r&&v===r.t&&r.l===LANG)return;
+  var t=tr(o);TO.set(n,{o:o,t:t,l:LANG});
+  if(t!==v)n.nodeValue=t;
+}
+function trAttr(el,a){
+  var v=el.getAttribute(a);if(v===null||skip(el))return;
+  var m=AO.get(el)||{}, r=m[a], o=(r&&v===r.t)?r.o:v;
+  if(r&&v===r.t&&r.l===LANG)return;
+  var t=tr(o);m[a]={o:o,t:t,l:LANG};AO.set(el,m);
+  if(t!==v)el.setAttribute(a,t);
+}
+function trWalk(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+  while((n=w.nextNode()))list.push(n);
+  list.forEach(trText);
+  var els=root.querySelectorAll?[].slice.call(root.querySelectorAll("[placeholder],[aria-label]")):[];
+  if(root.getAttribute)els.push(root);
+  els.forEach(function(el){["placeholder","aria-label"].forEach(function(a){trAttr(el,a);});});
+}
+
+function initI18n(){
+  document.documentElement.lang=LANG==="ru"?"ru":"uz";
+  if(LANG!=="lat")trWalk(document.body);
+  new MutationObserver(function(rs){
+    rs.forEach(function(r){
+      if(r.type==="characterData")trText(r.target);
+      else if(r.type==="attributes")trAttr(r.target,r.attributeName);
+      else r.addedNodes.forEach(function(n){if(n.nodeType===3)trText(n);else if(n.nodeType===1)trWalk(n);});
+    });
+  }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label"]});
+}
+
+/* Popover menyu */
 var popEl=null;
 function closePop(){
   if(popEl){popEl.remove();popEl=null;}
@@ -1219,7 +896,7 @@ function openPop(btn,kind){
   if(same)return;
   btn.setAttribute("aria-expanded","true");
   popEl=document.createElement("div");
-  popEl.className="pop";popEl.dataset.kind=kind;
+  popEl.className="pop";popEl.dataset.kind=kind;if(kind==="lang")popEl.setAttribute("data-nt","1");
   var items=kind==="lang"
     ?[["lat","Lotin"],["cyr","Кирилл"],["ru","Русский"]].map(function(x){return {v:x[0],l:x[1],cur:LANG===x[0]};})
     :[["auto","🌓 Avto"],["light","☀️ Kunduzgi"],["dark","🌙 Tungi"]].map(function(x){return {v:x[0],l:x[1],cur:TH===x[0]};});
@@ -1281,6 +958,7 @@ function init(){
   });
   applyTheme();
   if(currentUser())showApp();else showAuth();
+  initI18n();
   var hm=location.hash.match(/u=(\d+)/);if(hm&&currentUser())openPro(hm[1]);
 }
 init();
