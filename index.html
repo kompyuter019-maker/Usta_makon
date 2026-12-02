@@ -6,6 +6,8 @@
 <title>Usta Makon</title>
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--ink:#000;--muted:#6c6c70;--line:rgba(60,60,67,.2);--blue:#007aff;--tint:rgba(0,122,255,.12);--fill:rgba(118,118,128,.12);--green:#248a3d;--greenbg:rgba(52,199,89,.16);--orange:#b25000;--orangebg:rgba(255,149,0,.16);--red:#d70015;--bar:rgba(249,249,249,.86);--err:#d70015;--chev:%23c4c4c7}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#fff;--muted:#98989f;--line:rgba(84,84,88,.6);--blue:#0a84ff;--tint:rgba(10,132,255,.2);--fill:rgba(118,118,128,.24);--green:#30d158;--greenbg:rgba(48,209,88,.18);--orange:#ff9f0a;--orangebg:rgba(255,159,10,.18);--red:#ff453a;--bar:rgba(29,29,31,.86);--err:#ff453a;--chev:%233a3a3c}}
@@ -57,6 +59,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .btn.wide{width:100%}
 .btn.alt{background:var(--tint);color:var(--blue)}
 .btn.line{background:var(--card);color:var(--red);font-weight:400}
+/* Roʻyxatdan oʻtish formasi: ixchamroq */
+#stepForm{padding:4px 16px 20px}
+#stepForm h2{margin:0 0 6px 4px;font-size:20px}
+#stepForm label{font-size:12px;margin:10px 4px 4px}
+#stepForm input,#stepForm select,#stepForm textarea{padding:10px 14px;font-size:16px;border-radius:10px}
+#stepForm select{padding-right:32px}
+#stepForm textarea{min-height:0;line-height:1.3}
+#stepForm .err{min-height:18px;margin:6px 4px 0;font-size:13px}
+#stepForm .btn{padding:11px 14px;font-size:16px;border-radius:11px}
+#stepForm .link{font-size:16px;padding:6px 4px}
 .link{background:none;border:0;color:var(--blue);font-weight:500;font-size:17px;padding:8px 0}
 
 /* Ilova */
@@ -179,6 +191,22 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .stars button{background:none;border:0;font-size:30px;color:#ff9f0a;padding:0 4px;line-height:1}
 .rv input{margin:8px 0}
 .cap{font-size:13px;color:var(--muted);margin:10px 0 0 4px}
+.shopseg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:6px 0 12px}
+.shopseg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:7px;font-size:14px;font-weight:500;color:var(--ink)}
+.shopseg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:600}
+#shMap{height:280px;border-radius:12px;overflow:hidden;position:relative;z-index:0;isolation:isolate;background:var(--fill)}
+.srow{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:.5px solid var(--line);padding:12px 16px;color:var(--ink)}
+.srow:last-child{border-bottom:0}
+.srow b{display:block;font-size:16px}
+.srow span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.srow .rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.srow .rt em{font-style:normal;font-weight:700;font-size:16px;white-space:nowrap}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--line);font-size:15px}
+.prow:last-child{border-bottom:0}
+.prow b{white-space:nowrap}
+.tag{white-space:nowrap}
+.fn{color:var(--muted);font-size:12px;margin:14px 4px 0}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
@@ -252,12 +280,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div id="vMe" hidden></div>
     <div id="vChat" hidden></div>
     <div id="vPro" hidden></div>
+    <div id="vShop" hidden></div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
   </main>
   <button type="button" class="btn" id="cmpBar" hidden></button>
   <nav class="tabs" aria-label="Boʻlimlar">
     <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Ustalar</button>
+    <button type="button" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg>Doʻkonlar</button>
     <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>Xabarlar</button>
     <button type="button" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg>Saqlanganlar</button>
     <button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Profil</button>
@@ -366,16 +396,18 @@ function setTab(t){
   var first=me.name.split(" ")[0];
   $("title").textContent=t==="home"?"Usta toping":t==="saved"?"Saqlangan ustalar":t==="chat"?"Xabarlar":"Profilim";
   $("hello").textContent=t==="home"?"Salom, "+first+". Kerakli ustani tanlang.":t==="saved"?"Keyinroq bogʻlanish uchun belgilaganlaringiz.":t==="chat"?"Ustalar va mijozlar bilan yozishmalar.":first+" · "+(me.role==="usta"?"usta":"mijoz");
+  if(t==="shop"){$("title").textContent="Doʻkonlar";$("hello").textContent="Qurilish materiallari: manzillar va narxlar.";}
+  $("vShop").hidden=t!=="shop";
   $("vHome").hidden=t!=="home";
   $("vMe").hidden=t!=="me";
-  var other=t==="me"||t==="chat";
+  var other=t==="me"||t==="chat"||t==="shop";
   $("vChat").hidden=t!=="chat";
   $("list").hidden=other;
   $("count").hidden=other;
   document.querySelectorAll("nav.tabs button").forEach(function(b){
     if(b.getAttribute("data-tab")===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  if(t==="me")renderMe();else if(t==="chat")renderChat();else render();
+  if(t==="me")renderMe();else if(t==="chat")renderChat();else if(t==="shop")renderShop();else render();
   window.scrollTo(0,0);
 }
 
@@ -921,6 +953,80 @@ document.addEventListener("click",function(e){
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest(".iconbtn"))closePop();
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();});
+
+/* Doʻkonlar */
+var PROD=[["Sement M400 (50 kg)",62000],["Plitka yelimi (25 kg)",48000],["Gips shpaklyovka (25 kg)",85000],["Suvli boʻyoq (10 l)",210000],["Gruntovka (10 l)",95000],["Gipsokarton 9,5 mm (list)",58000],["Elektr sim 2,5 mm² (100 m)",520000],["Rozetka (dona)",18000],["Avtomat 16A (dona)",42000],["PP quvur 20 mm (1 m)",7500],["Smesitel kran (dona)",190000],["Kafel plitka 30×60 (1 m²)",95000],["Drel-shurupovert 12V",450000],["Perforator 800W",780000],["Silikon germetik (dona)",28000]];
+var SH=[
+ {n:"Binokor Mart",a:"Chilonzor t., Bunyodkor shoh koʻchasi, 12",lat:41.2755,lng:69.2050,h:"08:00–19:00",f:.97},
+ {n:"Usta Baza",a:"Yunusobod t., Amir Temur shoh koʻchasi, 88",lat:41.3640,lng:69.2870,h:"08:00–20:00",f:1.02},
+ {n:"Mega Qurilish",a:"Mirobod t., Nukus koʻchasi, 41",lat:41.2970,lng:69.2800,h:"09:00–19:00",f:1.04},
+ {n:"Tezkor Material",a:"Sergeli t., Yangi Sergeli koʻchasi, 7",lat:41.2250,lng:69.2200,h:"08:00–18:00",f:.95},
+ {n:"Ishonch Stroy",a:"Yakkasaroy t., Shota Rustaveli koʻchasi, 25",lat:41.2930,lng:69.2570,h:"09:00–20:00",f:1.06},
+ {n:"Ustoz Bozor",a:"Shayxontohur t., Navoiy koʻchasi, 60",lat:41.3200,lng:69.2300,h:"08:00–19:00",f:.99},
+ {n:"Zamin Material",a:"Olmazor t., Universitet koʻchasi, 14",lat:41.3450,lng:69.2400,h:"09:00–19:00",f:1.01},
+ {n:"Poydevor Mart",a:"Mirzo Ulugʻbek t., Mustaqillik shoh koʻchasi, 3",lat:41.3380,lng:69.3340,h:"08:00–20:00",f:.96},
+ {n:"Oltin Mix",a:"Yashnobod t., Qoʻyliq koʻchasi, 18",lat:41.3150,lng:69.3300,h:"09:00–18:00",f:1.03},
+ {n:"Hamyonbop Stroy",a:"Uchtepa t., Bobur koʻchasi, 9",lat:41.3050,lng:69.1700,h:"08:00–19:00",f:.94}
+];
+var SHT="map", SEL=[0], smap=null;
+function sPrice(s,k){var j=((s*7+k*5+3)%13-6)/100;return Math.round(PROD[k][1]*SH[s].f*(1+j)/500)*500;}
+function minPrice(k){var m=Infinity;for(var s=0;s<SH.length;s++)m=Math.min(m,sPrice(s,k));return m;}
+function gmap(s){return "https://www.google.com/maps/search/?api=1&query="+s.lat+","+s.lng;}
+function shopMapHTML(){
+  return '<div id="shMap" data-nt="1"></div><div class="count">'+SH.length+' ta doʻkon</div><div class="list">'+SH.map(function(s,i){
+    return '<button type="button" class="srow" data-sh="'+i+'"><b>'+esc(s.n)+'</b><span>'+esc(s.a)+'</span><span>'+s.h+' · '+PROD.length+' ta mahsulot</span></button>';
+  }).join("")+'</div>';
+}
+function shopCmpHTML(){
+  var h='<p class="about" style="margin:0 4px">Kerakli mahsulotlarni tanlang. Har bir doʻkon boʻyicha jami narx hisoblanadi.</p><div class="pchips">'+
+    PROD.map(function(p,k){return '<button type="button" class="chip" data-p="'+k+'" aria-pressed="'+(SEL.indexOf(k)>-1)+'">'+esc(p[0])+'</button>';}).join("")+
+    '</div><div class="sub"><button type="button" class="link" data-all>Hammasini tanlash</button><button type="button" class="link" data-none>Tozalash</button></div>';
+  if(!SEL.length)return h+'<div class="empty"><b>Mahsulot tanlang</b>Doʻkonlar narxi shu yerda koʻrinadi.</div>';
+  var rows=SH.map(function(s,i){var t=0;SEL.forEach(function(k){t+=sPrice(i,k);});return {i:i,t:t};}).sort(function(a,b){return a.t-b.t;});
+  var lo=rows[0].t, hi=rows[rows.length-1].t;
+  return h+'<div class="count" style="margin-left:4px">Tanlangan: '+SEL.length+' ta. Eng arzon va eng qimmat doʻkon farqi: '+sp(hi-lo)+' soʻm</div><div class="list">'+rows.map(function(r,n){
+    var s=SH[r.i], d=r.t-lo;
+    return '<button type="button" class="srow" data-sh="'+r.i+'"><div class="rt"><b>'+(n+1)+'. '+esc(s.n)+'</b><em>'+sp(r.t)+' soʻm</em></div><span>'+(n===0?'<span class="tag ok" style="display:inline">Eng arzon</span> ':'')+esc(s.a)+'</span>'+
+      (d?'<span>+'+sp(d)+' soʻm ('+Math.round(d/lo*1000)/10+'%) qimmatroq</span>':'')+'</button>';
+  }).join("")+'</div>';
+}
+function renderShop(){
+  var box=$("vShop"), isMap=SHT==="map";
+  if(smap){smap.remove();smap=null;}
+  box.innerHTML='<div class="shopseg" role="group"><button type="button" data-st="map" aria-pressed="'+isMap+'">Xarita</button><button type="button" data-st="cmp" aria-pressed="'+!isMap+'">Narxlarni solishtirish</button></div>'+
+    (isMap?shopMapHTML():shopCmpHTML())+'<p class="fn">Namunaviy maʼlumot: doʻkonlar, manzillar va narxlar misol uchun keltirilgan, haqiqiy emas.</p>';
+  box.querySelectorAll("[data-st]").forEach(function(b){b.onclick=function(){SHT=b.getAttribute("data-st");renderShop();};});
+  box.querySelectorAll("[data-sh]").forEach(function(b){b.onclick=function(){openShop(+b.getAttribute("data-sh"));};});
+  if(isMap){setTimeout(initMap,0);return;}
+  box.querySelectorAll("[data-p]").forEach(function(b){
+    b.onclick=function(){var k=+b.getAttribute("data-p"),i=SEL.indexOf(k);if(i>-1)SEL.splice(i,1);else SEL.push(k);renderShop();};
+  });
+  var a=box.querySelector("[data-all]"), n=box.querySelector("[data-none]");
+  if(a)a.onclick=function(){SEL=PROD.map(function(_,k){return k;});renderShop();};
+  if(n)n.onclick=function(){SEL=[];renderShop();};
+}
+function initMap(){
+  var el=$("shMap");if(!el)return;
+  if(!window.L){el.innerHTML='<div class="empty" style="padding:90px 16px">Xarita yuklanmadi. Internetga ulanib, qayta urinib koʻring.</div>';return;}
+  smap=L.map(el).setView([41.3111,69.2797],11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(smap);
+  SH.forEach(function(s,i){
+    var d=document.createElement("div");
+    d.innerHTML='<b>'+esc(s.n)+'</b><br>'+esc(s.a)+'<br><a href="#">Mahsulotlar va narxlar</a>';
+    d.querySelector("a").onclick=function(e){e.preventDefault();openShop(i);};
+    L.marker([s.lat,s.lng]).addTo(smap).bindPopup(d);
+  });
+}
+function openShop(i){
+  var s=SH[i], d=$("dlg");
+  d.innerHTML='<div class="dh"><b>'+esc(s.n)+'</b><button class="link" type="button" id="dx">Yopish</button></div><p class="dd">'+esc(s.a)+'<br>Ish vaqti: '+s.h+'</p><div class="list">'+
+    PROD.map(function(p,k){
+      var v=sPrice(i,k);
+      return '<div class="prow"><span>'+esc(p[0])+(v===minPrice(k)?' <span class="tag ok" style="display:inline">Eng arzon</span>':'')+'</span><b>'+sp(v)+' soʻm</b></div>';
+    }).join("")+'</div><a class="btn alt wide" style="margin-top:12px" target="_blank" rel="noopener" href="'+gmap(s)+'">Xaritada ochish</a>';
+  $("dx").onclick=function(){d.close();};
+  d.showModal();
+}
 
 function init(){
   $("dlg").addEventListener("close",function(){$("dlg").innerHTML="";});
