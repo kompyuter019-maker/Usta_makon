@@ -1043,6 +1043,12 @@ var FB_CONFIG={
   measurementId:"G-CHWKTLY49H"
 };
 var cloud={db:null,uid:null,ustas:[]};
+function cst(m,bad){
+  var e=document.getElementById("cst");
+  if(!e){e=document.createElement("div");e.id="cst";e.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:8px 12px;border-radius:10px;font:13px/1.3 system-ui,sans-serif;color:#fff;text-align:center";document.body.appendChild(e);}
+  e.style.background=bad?"#d70015":"#248a3d";e.textContent=m;
+  if(!bad)setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},4000);
+}
 function isRemote(key){
   return cloud.ustas.some(function(c){return norm(c.phone)===key;})&&!getUsers().some(function(u){return norm(u.phone)===key;});
 }
@@ -1050,13 +1056,13 @@ function loadJs(urls,done){
   var u=urls.shift();if(!u){done();return;}
   var el=document.createElement("script");el.src=u;
   el.onload=function(){loadJs(urls,done);};
-  el.onerror=function(){console.warn("Firebase yuklanmadi");};
+  el.onerror=function(){console.warn("Firebase yuklanmadi");cst("Firebase yuklanmadi (internet yoki fayl noto\u02bbg\u02bbri ochilgan)",true);};
   document.head.appendChild(el);
 }
 function cloudPut(u){
   if(!cloud.db||!u||u.role!=="usta")return;
   cloud.db.collection("ustalar").doc(norm(u.phone)).set({uid:cloud.uid,role:"usta",name:u.name,phone:u.phone,job:u.job,region:u.region,tg:u.tg||"",price:u.price,exp:u.exp||0,war:u.war||0,free:!!u.free,rating:0,about:u.about||"",t:Date.now()})
-    .catch(function(e){console.warn("Bulutga yozilmadi:",e&&e.code||e);});
+    .then(function(){cst("Bulutga yozildi",false);}).catch(function(e){console.warn("Bulutga yozilmadi:",e&&e.code||e);cst("Yozilmadi: "+(e&&e.code||e),true);});
 }
 function cloudInit(){
   if(!FB_CONFIG||!FB_CONFIG.projectId)return;
@@ -1064,13 +1070,13 @@ function cloudInit(){
   loadJs([b+"firebase-app-compat.js",b+"firebase-auth-compat.js",b+"firebase-firestore-compat.js"],function(){
     firebase.initializeApp(FB_CONFIG);
     firebase.auth().signInAnonymously().then(function(c){
-      cloud.uid=c.user.uid;cloud.db=firebase.firestore();
+      cloud.uid=c.user.uid;cloud.db=firebase.firestore();cst("Bulutga ulandi",false);
       cloudPut(currentUser());
       cloud.db.collection("ustalar").onSnapshot(function(sn){
         cloud.ustas=sn.docs.map(function(d){return d.data();});
         if(!$("app").hidden&&!state.viewing&&(state.tab==="home"||state.tab==="saved"))render();
-      },function(e){console.warn("Ustalarni oʻqib boʻlmadi:",e&&e.code||e);});
-    }).catch(function(e){console.warn("Firebase kirish xatosi:",e&&e.code||e);});
+      },function(e){console.warn("Ustalarni oʻqib boʻlmadi:",e&&e.code||e);cst("O\u02bbqib bo\u02bblmadi: "+(e&&e.code||e),true);});
+    }).catch(function(e){console.warn("Firebase kirish xatosi:",e&&e.code||e);cst("Kirish xatosi: "+(e&&e.code||e),true);});
   });
 }
 
